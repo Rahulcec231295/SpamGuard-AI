@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About · Spam Emails Classifier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-glow"></div>
+    <header class="navbar">
+        <a class="brand" href="{{ url_for('index') }}">
+            <span class="brand-mark">✉</span>
+            <span>Spam Emails Classifier</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="site-nav">
+            <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+            <a class="nav-link active" href="{{ url_for('about') }}">About</a>
+            <a class="nav-link" href="{{ url_for('history') }}">History</a>
+        </nav>
+    </header>
+
+    <main class="container narrow" id="main">
+        <section class="card prose">
+            <p class="eyebrow">How it works</p>
+            <h1>About this classifier</h1>
+            <p>
+                This application is a beginner-friendly machine learning demo. It classifies
+                a pasted message as spam or not spam using a trained statistical model.
+                The training data is the public <strong>UCI SMS Spam Collection</strong>
+                (short text messages), used here as a stand-in for email bodies because a
+                large, freely redistributable labeled email corpus is harder to bundle.
+            </p>
+        </section>
+
+        <section class="card prose">
+            <h2>What spam emails are</h2>
+            <p>
+                Spam is unsolicited bulk messaging: ads, prize scams, phishing, malware
+                lures, and similar unwanted mail. Typical cues include urgency, money
+                claims, misspelled brands, and requests to click unknown links or share
+                credentials. Legitimate mail (often called <em>ham</em> in research datasets)
+                is ordinary personal or transactional communication.
+            </p>
+        </section>
+
+        <section class="card prose">
+            <h2>What machine learning is</h2>
+            <p>
+                Machine learning finds patterns in examples instead of relying only on
+                hand-written rules. Here, thousands of labeled SMS texts teach the model
+                which word patterns tend to appear in spam versus ham. After training, the
+                model can score a new message it has never seen.
+            </p>
+        </section>
+
+        <section class="card prose">
+            <h2>How the classifier works</h2>
+            <ol>
+                <li>The message is cleaned (lowercase, URLs and extra characters removed).</li>
+                <li>TF-IDF turns the cleaned text into a numeric feature vector.</li>
+                <li>Multinomial Naive Bayes estimates the probability of spam vs ham.</li>
+                <li>The higher-probability class is shown, along with that class probability as model confidence.</li>
+                <li>Each prediction is stored in a local SQLite database for the History page.</li>
+            </ol>
+        </section>
+
+        <section class="card prose">
+            <h2>NLP and TF-IDF</h2>
+            <p>
+                <strong>Natural Language Processing (NLP)</strong> is the set of techniques
+                used to work with human language in software. This project uses a simple NLP
+                pipeline: normalize the text, then represent it as features.
+            </p>
+            <p>
+                <strong>TF-IDF</strong> (Term Frequency–Inverse Document Frequency) weights
+                words by how often they appear in a message and how rare they are across the
+                whole training set. Rare but distinctive spam terms (for example “free”,
+                “prize”, “claim”) can receive higher weight than very common words.
+            </p>
+        </section>
+
+        <section class="card prose">
+            <h2>Why Naive Bayes</h2>
+            <p>
+                Multinomial Naive Bayes is a classic baseline for text classification. It is
+                fast, works well with sparse bag-of-words or TF-IDF features, and needs
+                relatively little data. It assumes that word features are independent given
+                the class, which is not strictly true for language, but the model still
+                performs strongly on spam detection benchmarks and is easy to explain.
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Demonstration classifier · SMS spam data · Not a production email security product</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

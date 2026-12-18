@@ -1,0 +1,4 @@
+# This folder is kept in Git so train_model.py can save:
+#   spam_model.pkl
+#   vectorizer.pkl
+# Those files are created after you run: python train_model.py
