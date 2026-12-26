@@ -70,3 +70,11 @@ Chandigarh Engineering College, Landran
 ---
 
 ⭐ If you find this project interesting, consider giving it a star!
+
+🖥️ Project Screenshots
+
+ Homepage
+![SpamGuard AI Homepage](./home.png)
+
+ Prediction Result
+![SpamGuard AI Prediction Result](./prediction-result.png)
