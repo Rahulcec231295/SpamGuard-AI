@@ -1,113 +1,72 @@
-# Spam Emails Classifier
+🛡️ SpamGuard AI – Spam Email Classifier
 
-A beginner-friendly machine learning web app that estimates whether a pasted message looks like **spam** or **not spam (ham)**.
+\<p align="center">   \<strong>An intelligent spam detection application powered by Machine Learning.\</strong> \</p>
 
-The classifier is trained on the public **UCI SMS Spam Collection**. SMS texts are used as a **demonstration dataset**, not as a real inbox of emails. SMS spam and email spam share some wording patterns, but this is a teaching project, not a production email security filter.
+\<p align="center">   \<a href="[https://spamguard-ai-5ytf.onrender.com](https://spamguard-ai-5ytf.onrender.com)">🌐 Live Demo\</a> |   \<a href="[https://github.com/Rahulcec231295/SpamGuard-AI](https://github.com/Rahulcec231295/SpamGuard-AI)">💻 GitHub Repository\</a> \</p>
 
-## Project objectives
+---
 
-- Clean and vectorize short text with a shared NLP preprocessing pipeline.
-- Train a Multinomial Naive Bayes model with TF-IDF features.
-- Report real test-set metrics (accuracy, precision, recall, F1, confusion matrix).
-- Serve predictions through a Flask UI.
-- Store prediction history in SQLite.
+📌 About the Project
 
-## Technologies used
+SpamGuard AI is a machine learning-based web application designed to identify whether a text message is **Spam** or **Not Spam (Ham)**.
 
-- Python 3
-- pandas, NumPy, scikit-learn, Joblib
-- TF-IDF vectorization
-- Multinomial Naive Bayes
-- Flask, HTML5, CSS3, JavaScript
-- SQLite
+The application uses Natural Language Processing (NLP) techniques and a Multinomial Naive Bayes classifier to analyze text and predict its category.
 
-## Machine learning workflow
+✨ Features
 
-1. Load `spam.csv` (downloaded automatically from UCI if missing).
-2. Validate `label` and `message` columns (`ham` / `spam`).
-3. Clean text: lowercase, strip URLs and email addresses, keep letters, collapse spaces.
-4. Split 80/20 with stratification.
-5. Fit a TF-IDF vectorizer (`1–2` grams, English stop words) on the training split only.
-6. Train Multinomial Naive Bayes.
-7. Evaluate on the held-out test set and print metrics.
-8. Save `model/spam_model.pkl` and `model/vectorizer.pkl`.
-9. The Flask app loads those artifacts for live predictions using the **same** `clean_text()` function.
+- Spam and Ham message detection.
+- Machine Learning-based predictions.
+- Confidence score for predictions.
+- Explanation of prediction results.
+- Prediction history stored using SQLite.
+- User-friendly web interface.
+- Responsive design.
 
-## Folder structure
+🛠️ Technologies Used
 
-```
-Spam-Emails-Classifier/
-├── app.py
-├── train_model.py
-├── predict.py
-├── preprocess.py
-├── requirements.txt
-├── README.md
-├── spam.csv
-├── model/
-│   ├── .gitkeep
-│   ├── spam_model.pkl
-│   └── vectorizer.pkl
-├── database/
-│   ├── __init__.py
-│   ├── history_store.py
-│   └── history.db
-├── templates/
-│   ├── index.html
-│   ├── about.html
-│   └── history.html
-└── static/
-    ├── css/
-    │   └── style.css
-    └── js/
-        └── script.js
-```
+| Technology              | Purpose                  |
+| ----------------------- | ------------------------ |
+| Python                  | Backend development      |
+| Flask                   | Web framework            |
+| Scikit-learn            | Machine Learning         |
+| TF-IDF                  | Text feature extraction  |
+| Multinomial Naive Bayes | Classification algorithm |
+| HTML                    | Frontend structure       |
+| CSS                     | Styling and design       |
+| JavaScript              | Frontend interactions    |
+| SQLite                  | Database                 |
 
-## Installation
+⚙️ How It Works
 
-Use Python 3.10 or newer.
+1. User enters a message into the application.
+2. Text preprocessing is performed.
+3. TF-IDF converts text into numerical features.
+4. The trained Naive Bayes model predicts the category.
+5. The application displays the prediction and confidence score.
 
-```bash
-cd "C:\Users\Rahul Sura\OneDrive\Desktop\Spam-Email Classifier"
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-```
+📊 Dataset
 
-On macOS or Linux, activate the venv with `source .venv/bin/activate`.
+This project uses the "UCI SMS Spam Collection" dataset as a sample dataset for spam-message classification.
 
-## Train the model
+*Note: The current model classifies text messages; it does not directly connect to Gmail or access users' email inboxes.*
 
-```bash
-python train_model.py
-```
+🚀 Live Application
 
-This downloads the UCI SMS Spam Collection into `spam.csv` if the file is not already present, prints evaluation metrics, and writes the Joblib files under `model/`.
+Try the application here:
 
-## Run the Flask application
+👉 [https://spamguard-ai-5ytf.onrender.com](https://spamguard-ai-5ytf.onrender.com)
 
-```bash
-python app.py
-```
+👨‍💻 Developer
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in a browser.
+ "Rahul"
 
-## How to use the application
+Computer Science Engineering Student
+Chandigarh Engineering College, Landran
 
-1. Open **Home** and paste a message into the text area.
-2. Click **Check Email**.
-3. Read the predicted class, model confidence, and explanation.
-4. Open **History** to review saved predictions or clear them.
-5. Open **About** for a short explanation of spam, ML, NLP, TF-IDF, and Naive Bayes.
+- GitHub: [https://github.com/Rahulcec231295](https://github.com/Rahulcec231295)
+- LinkedIn: [https://www.linkedin.com/in/rahul-396199308](https://www.linkedin.com/in/rahul-396199308)
+- Portfolio: [https://rahulcec231295.github.io/Rahul-Portfolio/](https://rahulcec231295.github.io/Rahul-Portfolio/)
 
-Empty submissions are rejected. If the model files are missing, the UI explains that you need to run `python train_model.py` first.
+---
 
-Model confidence is the class probability estimated by Naive Bayes. It is **not** a guaranteed probability that the prediction is correct.
-
-## Future improvements
-
-- Train on a labeled email corpus (Enron, SpamAssassin) in addition to SMS.
-- Add character n-grams, URL/domain features, and header fields.
-- Calibrate probabilities and expose precision-recall trade-offs.
-- Add authentication and per-user history.
-- Containerize the app for deployment.
+⭐ If you find this project interesting, consider giving it a star!
